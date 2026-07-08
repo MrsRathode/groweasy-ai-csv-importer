@@ -1,171 +1,82 @@
 # 🚀 GrowEasy AI CSV → CRM Importer
 
-An AI-powered CSV Importer built for the **GrowEasy Software Developer Assignment**.
-
-The application intelligently imports CRM leads from **any valid CSV format**, regardless of column names or layout, using **Google Gemini AI** to map data into GrowEasy's CRM schema.
+An AI-powered CSV to CRM Importer built for the **GrowEasy Software Developer Assignment**. The application intelligently imports CRM leads from CSV files with different column structures by using **Google Gemini AI** to identify and map fields into a standardized CRM format.
 
 ---
 
-## 📌 Overview
+# 🌐 Live Demo
 
-Traditional CSV importers rely on fixed column names.
+### Frontend
+https://groweasy-frontend-93mi.onrender.com
 
-This application uses **AI-powered field mapping**, allowing users to upload exports from:
+### Backend API
+https://groweasy-ai-csv-importer-c14s.onrender.com
 
-- Facebook Lead Ads
-- Google Ads
-- Excel Sheets
-- Real Estate CRMs
-- Sales Reports
-- Marketing Agency CSVs
-- Manually created spreadsheets
+### Health Check
+https://groweasy-ai-csv-importer-c14s.onrender.com/api/health
 
-without requiring predefined headers.
+### GitHub Repository
+https://github.com/MrsRathode/groweasy-ai-csv-importer
 
 ---
 
-# ✨ Features
+# 📌 Features
 
-### 📤 CSV Upload
-- Drag & Drop Upload
-- File Picker Upload
-- CSV validation
-- Maximum file size protection
+## CSV Upload
+- Drag & Drop upload
+- Browse and select CSV files
+- Client-side CSV validation
+- Supports different CSV formats
 
-### 👀 Preview Before Import
-- Client-side CSV parsing
-- Responsive preview table
-- Sticky table headers
-- Horizontal & vertical scrolling
-- No AI processing before confirmation
+## CSV Preview
+- Preview uploaded CSV before importing
+- Displays first rows instantly
+- Responsive table with scrolling
+- No AI processing until confirmation
 
-### 🤖 AI-Powered CRM Mapping
-- Intelligent column detection
-- Dynamic field mapping
-- Handles messy datasets
-- Supports unknown column names
-- Multiple email & phone handling
-- Automatic contact extraction
-- Skip invalid records
+## AI-Powered Field Mapping
+- Uses Google Gemini AI
+- Detects CRM fields automatically
+- Works with unknown column names
+- Maps data into GrowEasy CRM schema
+- Handles multiple email and phone columns
+- Skips invalid records automatically
 
-### 📊 Import Result
-- Imported records table
-- Skipped records table
-- Imported count
-- Skipped count
-- Download as CSV
-- Download as JSON
+## CRM Import Result
+- Shows imported records
+- Shows skipped records
+- Displays import summary
+- Download imported data as CSV
+- Download imported data as JSON
 
-### ⚡ Backend
+## Backend
+- Express.js REST API
 - Batch AI processing
-- Concurrent requests
-- Retry failed batches
-- Rate limiting
-- Environment validation
+- Retry failed requests
 - Error handling
-
----
-
-# 🏗 Architecture
-
-```
-groweasy-csv-importer
-│
-├── frontend
-│   ├── Upload
-│   ├── Preview
-│   ├── Processing
-│   └── Result
-│
-├── backend
-│   ├── CSV Parser
-│   ├── AI Extractor
-│   ├── Gemini Client
-│   ├── Prompt Builder
-│   └── CRM Validation
-│
-└── Gemini AI
-```
-
----
-
-# 🔄 Workflow
-
-```
-Upload CSV
-      │
-      ▼
-Preview CSV
-      │
-Confirm Import
-      │
-      ▼
-Backend CSV Parsing
-      │
-      ▼
-Gemini AI Field Mapping
-      │
-      ▼
-CRM Validation
-      │
-      ▼
-Display Imported Records
-```
-
----
-
-# 🧠 AI Extraction
-
-The AI automatically identifies and maps CRM fields such as:
-
-- Created At
-- Name
-- Email
-- Mobile Number
-- Company
-- City
-- State
-- Country
-- Lead Owner
-- CRM Status
-- CRM Notes
-- Data Source
-- Possession Time
-- Description
-
-It also:
-
-- Maps unknown column names
-- Detects multiple emails
-- Detects multiple phone numbers
-- Converts dates
-- Validates CRM enums
-- Skips invalid records
+- Environment validation
+- CORS enabled
 
 ---
 
 # 🛠 Tech Stack
 
 ## Frontend
-
-- Next.js
+- Next.js 14
 - React
-- TypeScript
 - Tailwind CSS
+- PapaParse
 
 ## Backend
-
 - Node.js
 - Express.js
 - TypeScript
 
 ## AI
-
 - Google Gemini API
 
-## CSV
-
-- csv-parse
+## CSV Processing
+- PapaParse
 - Multer
 
 ---
@@ -173,54 +84,90 @@ It also:
 # 📂 Project Structure
 
 ```
-groweasy-csv-importer/
-
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── styles/
-│   └── public/
+groweasy-ai-csv-importer
 │
-├── backend/
-│   ├── src/
-│   │
-│   ├── routes/
-│   ├── services/
-│   ├── middleware/
-│   ├── utils/
-│   └── server.ts
+├── frontend
+│   ├── app
+│   ├── components
+│   ├── lib
+│   ├── public
+│   └── package.json
+│
+├── backend
+│   ├── src
+│   │   ├── routes
+│   │   ├── services
+│   │   ├── middleware
+│   │   ├── utils
+│   │   └── server.ts
+│   ├── package.json
+│   └── .env.example
 │
 └── README.md
 ```
 
 ---
 
-# ⚙ Installation
+# ⚙️ Installation
 
 ## Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/groweasy-ai-csv-importer.git
+git clone https://github.com/MrsRathode/groweasy-ai-csv-importer.git
 
 cd groweasy-ai-csv-importer
 ```
 
 ---
 
-## Backend
+## Backend Setup
 
 ```bash
 cd backend
 
 npm install
-
-cp .env.example .env
 ```
 
-Update `.env`
+Create a `.env` file.
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+PORT=4000
+CORS_ORIGIN=http://localhost:3000
+```
+
+Run the backend
+
+```bash
+npm run dev
+```
+
+Backend runs at
 
 ```
-GEMINI_API_KEY=YOUR_API_KEY
+http://localhost:4000
+```
+
+Health endpoint
+
+```
+http://localhost:4000/api/health
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+```
+
+Create `.env.local`
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
 ```
 
 Run
@@ -229,118 +176,128 @@ Run
 npm run dev
 ```
 
----
-
-## Frontend
-
-```bash
-cd frontend
-
-npm install
-
-cp .env.local.example .env.local
-
-npm run dev
-```
-
----
-
-# 🌐 Local URLs
-
-Frontend
+Frontend runs at
 
 ```
 http://localhost:3000
 ```
 
-Backend
-
-```
-http://localhost:4000
-```
-
-Health API
-
-```
-http://localhost:4000/api/health
-```
-
----
-
-# 📸 Screenshots
-
-## Upload Page
-
-> Add Screenshot Here
-
----
-
-## CSV Preview
-
-> Add Screenshot Here
-
----
-
-## AI Result
-
-> Add Screenshot Here
-
 ---
 
 # 🚀 Deployment
 
-Frontend
+## Frontend
 
-- Vercel
+Hosted on Render
 
-Backend
+https://groweasy-frontend-93mi.onrender.com
 
-- Railway / Render
+## Backend
 
-Required Environment Variables
+Hosted on Render
+
+https://groweasy-ai-csv-importer-c14s.onrender.com
+
+---
+
+# 🔑 Environment Variables
+
+## Backend
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+PORT=4000
+CORS_ORIGIN=https://groweasy-frontend-93mi.onrender.com
+```
+
+## Frontend
+
+```env
+NEXT_PUBLIC_API_BASE_URL=https://groweasy-ai-csv-importer-c14s.onrender.com
+```
+
+---
+
+# 🔄 Application Workflow
 
 ```
-GEMINI_API_KEY=
-
-NEXT_PUBLIC_API_BASE_URL=
-
-CORS_ORIGIN=
+Upload CSV
+      │
+      ▼
+Preview CSV
+      │
+      ▼
+Confirm Import
+      │
+      ▼
+Backend Receives CSV
+      │
+      ▼
+Gemini AI Maps Fields
+      │
+      ▼
+CRM Validation
+      │
+      ▼
+Import Result
 ```
+
+---
+
+# 🤖 AI Mapping
+
+The AI automatically identifies CRM fields including:
+
+- Name
+- Email
+- Phone Number
+- Company
+- City
+- State
+- Country
+- Lead Owner
+- Lead Status
+- Description
+- Created Date
+- Data Source
+
+It also:
+
+- Detects unknown headers
+- Maps different column names
+- Extracts multiple phone numbers
+- Extracts multiple email addresses
+- Skips invalid records
 
 ---
 
 # 📋 Assignment Requirements Covered
 
-✅ Upload CSV
-
-✅ Preview Before Import
-
-✅ AI Field Mapping
-
-✅ Dynamic Header Detection
-
-✅ Skip Invalid Records
-
-✅ Responsive UI
-
-✅ Download CSV
-
-✅ Download JSON
-
-✅ Retry Failed Batches
-
-✅ Batch AI Processing
+- ✅ CSV Upload
+- ✅ CSV Preview
+- ✅ AI Field Mapping
+- ✅ Dynamic Header Detection
+- ✅ Import Summary
+- ✅ Skip Invalid Records
+- ✅ Responsive UI
+- ✅ Batch Processing
+- ✅ Error Handling
+- ✅ Download CSV
+- ✅ Download JSON
+- ✅ Render Deployment
 
 ---
 
 # 🔮 Future Improvements
 
-- Streaming CSV parsing
-- Docker support
-- Unit testing
-- Import history
-- Duplicate detection
-- Database integration
+- User Authentication
+- Import History
+- Duplicate Detection
+- Database Integration
+- Docker Support
+- Unit Testing
+- Progress Indicators
+- Bulk Import Optimization
 
 ---
 
@@ -348,7 +305,7 @@ CORS_ORIGIN=
 
 **Anusha Banothu**
 
-B.Tech Final Year Student
+B.Tech Student
 
 GitHub: https://github.com/MrsRathode
 
